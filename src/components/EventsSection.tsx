@@ -33,9 +33,9 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ onPlanEvent }) => 
   return (
     <section id="events" className="py-20 sm:py-28 bg-[#241A16] text-[#FAF6EF] border-t border-[#3D2E27] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
+
           {/* Left Text & Occasions List (7 cols) */}
           <div className="lg:col-span-7 flex flex-col justify-center text-left">
             <div className="inline-flex items-center gap-2 mb-3 text-[#D9875F] font-medium text-xs tracking-[0.25em] uppercase">
@@ -111,7 +111,7 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ onPlanEvent }) => 
                   GROUP RESERVATIONS
                 </span>
                 <span className="font-serif text-sm text-stone-200">
-                  Direct Line: +91 8619845277
+                  Direct Line: +91 9460447777
                 </span>
               </div>
             </div>

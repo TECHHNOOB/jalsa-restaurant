@@ -10,7 +10,7 @@ export const LocationSection: React.FC = () => {
   return (
     <section id="contact" className="py-20 sm:py-28 bg-[#FAF6EF] text-[#241C18] border-t border-[#EFE7DC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 pb-6">
           <div className="text-left">
@@ -30,7 +30,7 @@ export const LocationSection: React.FC = () => {
 
         {/* Location Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          
+
           {/* Left Details Panel (5 cols) with High Rounded Corners */}
           <div className="lg:col-span-5 bg-white p-7 sm:p-9 rounded-[2rem] border border-[#ECE2D5] flex flex-col justify-between shadow-xs text-left">
             <div>
@@ -86,7 +86,7 @@ export const LocationSection: React.FC = () => {
                       href="tel:+918619845277"
                       className="font-sans text-[#241C18] hover:text-[#A44A29] text-sm font-medium transition-colors"
                     >
-                      +91 8619845277
+                      +91 9460447777
                     </a>
                   </div>
                 </div>

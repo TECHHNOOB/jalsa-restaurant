@@ -10,10 +10,10 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#1A1310] text-[#A8988C] font-sans border-t border-[#2E221D] pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Top Branding & Main Columns */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-[#2E221D]">
-          
+
           {/* Col 1: Brand & Identity (4 cols) */}
           <div className="lg:col-span-4 text-left">
             <div className="flex items-center gap-3 mb-4">
@@ -120,7 +120,7 @@ export const Footer: React.FC = () => {
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#D9875F] shrink-0" />
                 <a href="tel:+918619845277" className="hover:text-[#D9875F] transition-colors">
-                  +91 8619845277
+                  +91 9460447777
                 </a>
               </div>
               <div className="flex items-center gap-2.5">

@@ -78,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
               href="tel:+918619845277"
               className="text-[#D9875F] hover:text-[#E89E79] font-medium transition-colors"
             >
-              +91 8619845277
+              +91 9460447777
             </a>
           </div>
         </div>
@@ -87,11 +87,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
       {/* Main Navigation Bar */}
       <header
         id="main-header"
-        className={`sticky top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
+        className={`sticky top-0 left-0 right-0 z-40 transition-all duration-300 ${isScrolled
             ? 'bg-[#FAF6EF]/95 backdrop-blur-md py-3 shadow-[0_4px_20px_-4px_rgba(40,25,18,0.08)] border-b border-[#ECE3D6]'
             : 'bg-[#FAF6EF] py-4 border-b border-[#ECE3D6]'
-        }`}
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Brand Logo matching reference */}
