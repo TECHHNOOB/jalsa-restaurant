@@ -2,10 +2,51 @@ import React from 'react';
 import { ASSETS } from '../data/assets.ts';
 import { MapPin, Phone, Mail, Clock, Instagram, Facebook, ArrowUp } from 'lucide-react';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onNavigateHome?: (sectionHash?: string) => void;
+  onNavigateBlog?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({
+  onNavigateHome,
+  onNavigateBlog,
+}) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const handleSectionLink = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    hash: string
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (onNavigateHome) {
+      onNavigateHome(hash);
+    } else {
+      document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleBlogLink = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (onNavigateBlog) {
+      onNavigateBlog();
+    } else {
+      window.history.pushState({}, '', '/blogs');
+    }
+  };
+
+  const exploreLinks = [
+    { label: 'Home', hash: '#home' },
+    { label: 'Our Story', hash: '#our-story' },
+    { label: 'The Panorama', hash: '#the-view' },
+    { label: 'Pure Veg Menu', hash: '#menu' },
+    { label: 'Hospitality', hash: '#experience' },
+    { label: 'Gallery', hash: '#gallery' },
+    { label: 'Celebrations', hash: '#events' },
+  ];
 
   return (
     <footer className="bg-[#1A1310] text-[#A8988C] font-sans border-t border-[#2E221D] pt-16 pb-12">
@@ -69,39 +110,24 @@ export const Footer: React.FC = () => {
               Explore
             </h4>
             <ul className="space-y-2.5 text-xs text-[#B3A295]">
+              {exploreLinks.map((item) => (
+                <li key={item.hash}>
+                  <a
+                    href={item.hash === '#home' ? '/' : `/${item.hash}`}
+                    onClick={(e) => handleSectionLink(e, item.hash)}
+                    className="hover:text-[#D9875F] transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
               <li>
-                <a href="#home" className="hover:text-[#D9875F] transition-colors">
-                  Home
-                </a>
-              </li>
-              <li>
-                <a href="#our-story" className="hover:text-[#D9875F] transition-colors">
-                  Our Story
-                </a>
-              </li>
-              <li>
-                <a href="#the-view" className="hover:text-[#D9875F] transition-colors">
-                  The Panorama
-                </a>
-              </li>
-              <li>
-                <a href="#menu" className="hover:text-[#D9875F] transition-colors">
-                  Pure Veg Menu
-                </a>
-              </li>
-              <li>
-                <a href="#experience" className="hover:text-[#D9875F] transition-colors">
-                  Hospitality
-                </a>
-              </li>
-              <li>
-                <a href="#gallery" className="hover:text-[#D9875F] transition-colors">
-                  Gallery
-                </a>
-              </li>
-              <li>
-                <a href="#events" className="hover:text-[#D9875F] transition-colors">
-                  Celebrations
+                <a
+                  href="/blogs"
+                  onClick={handleBlogLink}
+                  className="hover:text-[#D9875F] transition-colors"
+                >
+                  Blog
                 </a>
               </li>
             </ul>
@@ -110,7 +136,7 @@ export const Footer: React.FC = () => {
           {/* Col 3: Verified Contact Info (3 cols) */}
           <div className="lg:col-span-3 text-left">
             <h4 className="font-serif text-sm uppercase tracking-wider text-white mb-4">
-              Visit & Connect
+              Visit &amp; Connect
             </h4>
             <div className="space-y-3.5 text-xs text-[#B3A295]">
               <div className="flex items-start gap-2.5">
@@ -143,7 +169,7 @@ export const Footer: React.FC = () => {
                 <span>Daily: 10:00 AM – 11:00 PM</span>
               </div>
               <p className="text-[11px] text-[#8C7B70]">
-                Lunch • Sunset Drinks & Appetizers • Starlit Dinner
+                Lunch • Sunset Drinks &amp; Appetizers • Starlit Dinner
               </p>
             </div>
 
@@ -179,4 +205,3 @@ export const Footer: React.FC = () => {
     </footer>
   );
 };
-

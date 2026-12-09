@@ -4,9 +4,17 @@ import { ASSETS } from '../data/assets.ts';
 
 interface HeaderProps {
   onOpenBooking: (occasion?: string) => void;
+  currentView?: 'home' | 'blogs' | 'post';
+  onNavigateHome?: (sectionHash?: string) => void;
+  onNavigateBlog?: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
+export const Header: React.FC<HeaderProps> = ({
+  onOpenBooking,
+  currentView = 'home',
+  onNavigateHome,
+  onNavigateBlog,
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -19,22 +27,44 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#our-story' },
-    { name: 'Menu', href: '#menu' },
-    { name: 'Favorites', href: '#signature' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Private Dining', href: '#events' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '#home', type: 'section' as const },
+    { name: 'About', href: '#our-story', type: 'section' as const },
+    { name: 'Menu', href: '#menu', type: 'section' as const },
+    { name: 'Favorites', href: '#signature', type: 'section' as const },
+    { name: 'Gallery', href: '#gallery', type: 'section' as const },
+    { name: 'Private Dining', href: '#events', type: 'section' as const },
+    { name: 'Blog', href: '/blogs', type: 'blog' as const },
+    { name: 'Contact', href: '#contact', type: 'section' as const },
   ];
 
-  const handleNavClick = (href: string) => {
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    link: (typeof navLinks)[number]
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
     setMobileMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+
+    if (link.type === 'blog') {
+      if (onNavigateBlog) {
+        onNavigateBlog();
+      } else {
+        window.history.pushState({}, '', '/blogs');
+      }
+      return;
+    }
+
+    if (onNavigateHome) {
+      onNavigateHome(link.href);
+    } else {
+      const target = document.querySelector(link.href);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
+
+  const isBlogActive = currentView === 'blogs' || currentView === 'post';
 
   return (
     <>
@@ -50,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
               <span className="w-4 h-4 rounded-full bg-[#352520] flex items-center justify-center text-[#D9875F]">
                 <Sparkles className="w-2.5 h-2.5" />
               </span>
-              <span>100% Pure Veg & Jain</span>
+              <span>100% Pure Veg &amp; Jain</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-4 h-4 rounded-full bg-[#352520] flex items-center justify-center text-[#D9875F]">
@@ -92,15 +122,21 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
             : 'bg-[#FAF6EF] py-4 border-b border-[#ECE3D6]'
           }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           {/* Brand Logo matching reference */}
           <a
-            href="#home"
+            href="/"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
               e.preventDefault();
-              handleNavClick('#home');
+              setMobileMenuOpen(false);
+              if (onNavigateHome) {
+                onNavigateHome('#home');
+              } else {
+                document.querySelector('#home')?.scrollIntoView({ behavior: 'smooth' });
+              }
             }}
-            className="flex items-center gap-3 group focus:outline-none"
+            className="flex items-center gap-3 group focus:outline-none shrink-0"
             id="brand-logo-link"
           >
             <div className="w-9 h-9 rounded-full bg-[#A44A29]/10 border border-[#A44A29]/30 flex items-center justify-center p-1 group-hover:scale-105 transition-transform">
@@ -123,29 +159,43 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-7 lg:gap-9" aria-label="Main Navigation">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(link.href);
-                }}
-                className="text-xs tracking-wider font-sans text-[#52443C] hover:text-[#A44A29] transition-colors duration-200 uppercase font-medium py-1"
-                id={`nav-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                {link.name}
-              </a>
-            ))}
+          <nav
+            className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-7"
+            aria-label="Main Navigation"
+          >
+            {navLinks.map((link) => {
+              const active = link.type === 'blog' && isBlogActive;
+              const anchorHref =
+                link.type === 'blog'
+                  ? '/blogs'
+                  : link.href === '#home'
+                  ? '/'
+                  : `/${link.href}`;
+
+              return (
+                <a
+                  key={link.name}
+                  href={anchorHref}
+                  onClick={(e) => handleLinkClick(e, link)}
+                  className={`text-xs tracking-wider font-sans transition-colors duration-200 uppercase font-medium py-1 whitespace-nowrap ${
+                    active
+                      ? 'text-[#A44A29] border-b border-[#A44A29]'
+                      : 'text-[#52443C] hover:text-[#A44A29]'
+                  }`}
+                  id={`nav-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right Action: Pill button matching reference */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <button
               id="header-book-table-btn"
               onClick={() => onOpenBooking()}
-              className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-sans tracking-wider uppercase font-medium transition-all duration-300 rounded-full bg-[#451A14] hover:bg-[#2D100C] text-white shadow-sm hover:shadow-md cursor-pointer active:scale-98"
+              className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-sans tracking-wider uppercase font-medium transition-all duration-300 rounded-full bg-[#451A14] hover:bg-[#2D100C] text-white shadow-sm hover:shadow-md cursor-pointer active:scale-98 whitespace-nowrap"
             >
               Reserve a Table
             </button>
@@ -166,20 +216,31 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
         {mobileMenuOpen && (
           <div className="md:hidden bg-[#FAF6EF] border-b border-[#ECE3D6] px-6 py-6 animate-fadeIn shadow-xl">
             <nav className="flex flex-col space-y-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(link.href);
-                  }}
-                  className="text-sm font-sans tracking-wide text-[#241C18] hover:text-[#A44A29] py-1 border-b border-[#EFE7DC] flex items-center justify-between"
-                >
-                  <span>{link.name}</span>
-                  <ChevronRight className="w-4 h-4 text-[#A44A29]/60" />
-                </a>
-              ))}
+              {navLinks.map((link) => {
+                const active = link.type === 'blog' && isBlogActive;
+                const anchorHref =
+                  link.type === 'blog'
+                    ? '/blogs'
+                    : link.href === '#home'
+                    ? '/'
+                    : `/${link.href}`;
+
+                return (
+                  <a
+                    key={link.name}
+                    href={anchorHref}
+                    onClick={(e) => handleLinkClick(e, link)}
+                    className={`text-sm font-sans tracking-wide py-1 border-b border-[#EFE7DC] flex items-center justify-between ${
+                      active
+                        ? 'text-[#A44A29] font-semibold'
+                        : 'text-[#241C18] hover:text-[#A44A29]'
+                    }`}
+                  >
+                    <span>{link.name}</span>
+                    <ChevronRight className="w-4 h-4 text-[#A44A29]/60" />
+                  </a>
+                );
+              })}
               <div className="pt-3">
                 <button
                   onClick={() => {
